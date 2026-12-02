@@ -27,3 +27,23 @@ document.addEventListener("keydown", function (event) {
     menuButton.setAttribute("aria-expanded", "false");
   }
 });
+// Menu filter: show one category at a time
+const filterButtons = document.querySelectorAll(".filter-button");
+const menuGroups = document.querySelectorAll(".menu-group");
+
+filterButtons.forEach(function (button) {
+  button.addEventListener("click", function () {
+    const filter = button.dataset.filter;
+
+    filterButtons.forEach(function (other) {
+      const isSelected = other === button;
+      other.classList.toggle("is-active", isSelected);
+      other.setAttribute("aria-pressed", isSelected);
+    });
+
+    menuGroups.forEach(function (group) {
+      const matches = filter === "all" || group.dataset.category === filter;
+      group.classList.toggle("is-hidden", !matches);
+    });
+  });
+});
