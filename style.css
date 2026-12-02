@@ -172,3 +172,9 @@ h1 {
     padding-bottom: 5rem;
   }
 }
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 2rem 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
