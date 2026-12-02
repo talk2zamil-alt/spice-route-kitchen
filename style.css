@@ -215,3 +215,62 @@ h1 {
     display: none;
   }
 }
+.menu-section {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+  border-top: 1px solid var(--border);
+}
+
+.menu-section h2 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+}
+
+.section-note {
+  margin: 0 0 2rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.menu-group {
+  margin-bottom: 2.5rem;
+}
+
+.menu-group h3 {
+  margin: 0 0 1rem;
+  color: var(--accent);
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.menu-item h4 {
+  margin: 0 0 0.25rem;
+  font-size: 1.05rem;
+}
+
+.menu-item p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.price {
+  font-weight: 600;
+  white-space: nowrap;
+}
