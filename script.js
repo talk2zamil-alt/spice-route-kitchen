@@ -47,3 +47,49 @@ filterButtons.forEach(function (button) {
     });
   });
 });
+
+// Booking form: block past dates
+const dateInput = document.getElementById("booking-date");
+const today = new Date();
+const todayYear = today.getFullYear();
+const todayMonth = String(today.getMonth() + 1).padStart(2, "0");
+const todayDay = String(today.getDate()).padStart(2, "0");
+dateInput.min = todayYear + "-" + todayMonth + "-" + todayDay;
+
+// Booking form: check the details, then open WhatsApp
+const reserveForm = document.getElementById("reserve-form");
+const formMessage = document.getElementById("form-message");
+const restaurantWhatsApp = "2340000000000"; // placeholder, not a real number
+
+reserveForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  const name = document.getElementById("guest-name").value.trim();
+  const phone = document.getElementById("guest-phone").value.trim();
+  const date = document.getElementById("booking-date").value;
+  const time = document.getElementById("booking-time").value;
+  const guests = document.getElementById("party-size").value;
+  const notes = document.getElementById("booking-notes").value.trim();
+
+  const digits = phone.replace(/\D/g, "");
+  if (digits.length < 10 || digits.length > 14) {
+    formMessage.textContent = "Please enter a valid phone number.";
+    return;
+  }
+
+  let message =
+    "Hello Spice Route Kitchen, I would like to book a table.\n" +
+    "Name: " + name + "\n" +
+    "Phone: " + phone + "\n" +
+    "Date: " + date + "\n" +
+    "Time: " + time + "\n" +
+    "Guests: " + guests;
+
+  if (notes) {
+    message += "\nNotes: " + notes;
+  }
+
+  const url = "https://wa.me/" + restaurantWhatsApp + "?text=" + encodeURIComponent(message);
+  formMessage.textContent = "Opening WhatsApp with your details...";
+  window.open(url, "_blank", "noopener");
+});
