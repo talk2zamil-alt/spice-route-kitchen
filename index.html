@@ -139,6 +139,55 @@
         </ul>
       </div>
     </section>
+        <section class="container reserve-section" id="reserve">
+      <h2>Reserve a Table</h2>
+      <p class="section-note">Training project: this form does not make real bookings yet.</p>
+
+      <form class="reserve-form" id="reserve-form">
+        <div class="form-field">
+          <label for="guest-name">Your name</label>
+          <input type="text" id="guest-name" name="name" autocomplete="name" required>
+        </div>
+
+        <div class="form-field">
+          <label for="guest-phone">Phone number</label>
+          <input type="tel" id="guest-phone" name="phone" autocomplete="tel" inputmode="tel" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="booking-date">Date</label>
+            <input type="date" id="booking-date" name="date" required>
+          </div>
+          <div class="form-field">
+            <label for="booking-time">Time</label>
+            <input type="time" id="booking-time" name="time" required>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="party-size">Number of guests</label>
+          <select id="party-size" name="guests" required>
+            <option value="">Choose</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7+">7 or more</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="booking-notes">Anything we should know? (optional)</label>
+          <textarea id="booking-notes" name="notes" rows="3"></textarea>
+        </div>
+
+        <button type="submit" class="button button-primary">Confirm Booking</button>
+        <p class="form-message" id="form-message" role="status"></p>
+      </form>
+    </section>
   </main>
   <footer class="site-footer">
     <div class="container footer-inner">
