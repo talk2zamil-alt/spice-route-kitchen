@@ -100,3 +100,48 @@ const enquiryMessage = "Hello Spice Route Kitchen, I would like to enquire about
 eventsButton.href = "https://wa.me/" + restaurantWhatsApp + "?text=" + encodeURIComponent(enquiryMessage);
 eventsButton.target = "_blank";
 eventsButton.rel = "noopener";
+
+// Contact button: open WhatsApp with a general question
+const contactButton = document.getElementById("contact-whatsapp");
+const contactMessage = "Hello Spice Route Kitchen, I have a question.";
+
+contactButton.href = "https://wa.me/" + restaurantWhatsApp + "?text=" + encodeURIComponent(contactMessage);
+contactButton.target = "_blank";
+contactButton.rel = "noopener";
+
+// Open now / Closed now badge, using Abuja time
+const openStatus = document.getElementById("open-status");
+
+function getAbujaNow() {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Africa/Lagos",
+    weekday: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23"
+  }).formatToParts(new Date());
+
+  const lookup = {};
+  parts.forEach(function (part) {
+    lookup[part.type] = part.value;
+  });
+
+  return {
+    day: lookup.weekday,
+    minutes: Number(lookup.hour) * 60 + Number(lookup.minute)
+  };
+}
+
+function isOpenNow() {
+  const now = getAbujaNow();
+  const isWeekend = now.day === "Sat" || now.day === "Sun";
+  const opens = isWeekend ? 10 * 60 : 12 * 60;
+  const closes = isWeekend ? 23 * 60 : 22 * 60;
+  return now.minutes >= opens && now.minutes < closes;
+}
+
+if (openStatus) {
+  const open = isOpenNow();
+  openStatus.textContent = open ? "Open now" : "Closed now";
+  openStatus.classList.toggle("is-open-now", open);
+}
