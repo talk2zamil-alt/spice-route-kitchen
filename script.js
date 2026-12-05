@@ -93,3 +93,10 @@ reserveForm.addEventListener("submit", function (event) {
   formMessage.textContent = "Opening WhatsApp with your details...";
   window.open(url, "_blank", "noopener");
 });
+// Events button: open WhatsApp with an enquiry message
+const eventsButton = document.getElementById("events-whatsapp");
+const enquiryMessage = "Hello Spice Route Kitchen, I would like to enquire about private dining or an event.";
+
+eventsButton.href = "https://wa.me/" + restaurantWhatsApp + "?text=" + encodeURIComponent(enquiryMessage);
+eventsButton.target = "_blank";
+eventsButton.rel = "noopener";
